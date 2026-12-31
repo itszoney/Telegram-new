@@ -20,6 +20,7 @@ This is the complete source code and the build instructions for the official alt
 
 ### Prerequisites
 
+* **JDK 17** (required by Android Gradle Plugin 9.5 and Gradle 9.9)
 * At least **5,34GB** of free disk space: **487,10MB** for source codes and around **4,85GB** for files generated after building all variants
 * **4GB** of RAM
 * **macOS** or **Linux**-based operating system. **Windows** platform is supported by using [MSYS](https://www.msys2.org/) (e.g., [Git Bash](https://gitforwindows.org/)).
@@ -55,11 +56,13 @@ This is the complete source code and the build instructions for the official alt
 
 #### Available flavors
 
-* `arm64`: **arm64-v8a** build with `minSdkVersion` set to `21` (**Lollipop**)
+* `arm64`: **arm64-v8a** build
 * `arm32`: **armeabi-v7a** build
-* `x64`: **x86_64** build with `minSdkVersion` set to `21` (**Lollipop**)
+* `x64`: **x86_64** build
 * `x86`: **x86** build
 * `universal`: universal build that includes native bundles for all platforms.
+
+All flavors have `minSdkVersion` set to `30` (**Android 11**) and `targetSdkVersion` set to `37` (**Android 17**).
 
 ### Quick setup for development
 

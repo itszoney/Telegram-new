@@ -62,12 +62,11 @@ android {
 
   defaultConfig {
     // ======================================================================
-    // 1. TARGET SDK VERSION (Updated to Android 16 / API 36)
-    //    - Required for Google Play Store compliance starting August 2026.
+    // 1. TARGET SDK VERSION (Updated to Android 17 / API 37)
+    //    - Latest stable Android release as of December 30, 2026.
     //    - Enables latest security patches, edge-to-edge display, and new APIs.
-    //    - Previous version: missing (defaulted to 33 implicitly).
     // ======================================================================
-    targetSdk = 36
+    targetSdk = 37
 
     val jniVersion = versions.getProperty("version.jni")
     val leveldbVersion = versions.getProperty("version.leveldb")
@@ -515,6 +514,13 @@ dependencies {
   implementation("com.google.zxing:core:3.5.3")
   implementation("com.davemorrissey.labs:subsampling-scale-image-view-androidx:3.10.0")
   implementation("com.googlecode.mp4parser:isoparser:1.0.6")
+
+  // -----------------------------------------------------------------------
+  // NTGCALLS (WebRTC backend for group calls)
+  // Maven Central: https://central.sonatype.com/artifact/io.github.pytgcalls/ntgcalls
+  // 4.0.0-rc06 (release candidate).
+  // -----------------------------------------------------------------------
+  implementation("io.github.pytgcalls:ntgcalls:4.0.0-rc06")
 }
 
 if (!isExperimentalBuild) {

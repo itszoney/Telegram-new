@@ -25,6 +25,7 @@ import org.gradle.api.tasks.compile.JavaCompile
 import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.extra
 import org.gradle.kotlin.dsl.get
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import tgx.gradle.*
 import java.io.File
@@ -118,9 +119,9 @@ open class ModulePlugin : Plugin<Project> {
         }
 
         project.tasks.withType(KotlinCompile::class.java).configureEach {
-          kotlinOptions {
-            jvmTarget = Config.JAVA_VERSION.toString()
-            allWarningsAsErrors = true
+          compilerOptions {
+            jvmTarget.set(JvmTarget.fromTarget(Config.JAVA_VERSION.toString()))
+            allWarningsAsErrors.set(true)
           }
         }
 

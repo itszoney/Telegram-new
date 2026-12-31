@@ -1,15 +1,15 @@
-# Zoneygram — Full Setup Guide
+# Arch Noblegram — Full Setup Guide
 
 ## What Was Changed
 | Item | Old Value | New Value |
 |------|-----------|-----------|
-| App display name | Telegram X | **Zoneygram** |
-| Package / Application ID | `org.thunderdog.challegram` | **`com.itszoney`** |
-| `local.properties.sample` | old defaults | `app.id=com.itszoney` / `app.name=Zoneygram` |
-| `app/google-services.json` | old package | `com.itszoney` |
+| App display name | Telegram X | **Arch Noblegram** |
+| Package / Application ID | `org.thunderdog.challegram` | **`com.archnoblegram`** |
+| `local.properties.sample` | old defaults | `app.id=com.archnoblegram` / `app.name=Arch Noblegram` |
+| `app/google-services.json` | old package | `com.archnoblegram` |
 | GitHub workflow defaults | old values | updated |
 
-> **Note on source packages:** Java/Kotlin source files still live under the `org.thunderdog.challegram` source package (hundreds of files). The *Application ID* shown on-device and on the Play Store is now `com.itszoney`. A full source-package rename is a separate large refactor.
+> **Note on source packages:** Java/Kotlin source files still live under the `org.thunderdog.challegram` source package (hundreds of files). The *Application ID* shown on-device and on the Play Store is now `com.archnoblegram`. A full source-package rename is a separate large refactor.
 
 ---
 
@@ -26,8 +26,8 @@ Every Telegram client needs its own API credentials. These are **not** your phon
 
    | Field | Value |
    |-------|-------|
-   | App title | `Zoneygram` |
-   | Short name | `zoneygram` |
+   | App title | `Arch Noblegram` |
+   | Short name | `archnoblegram` |
    | Platform | Android |
    | Description | (anything) |
 
@@ -96,15 +96,15 @@ App starts → FirebaseTokenRetriever fetches token from FirebaseMessaging.getIn
 ### 3A — Create a Firebase Project
 
 1. Go to **https://console.firebase.google.com**
-2. **Add project** → name it `Zoneygram` → follow the wizard.
+2. **Add project** → name it `Arch Noblegram` → follow the wizard.
 3. Click the **Android icon** to add an Android app.
 
 ### 3B — Register the Android App in Firebase
 
 | Field | Value |
 |-------|-------|
-| Android package name | `com.itszoney` |
-| App nickname | `Zoneygram` |
+| Android package name | `com.archnoblegram` |
+| App nickname | `Arch Noblegram` |
 
 Click **Register app** → **Download `google-services.json`** → replace `app/google-services.json` in this repo.
 
@@ -118,7 +118,7 @@ Firebase creates several keys automatically. Here is where each lives and what i
 ```
 - Auto-generated. Already in your downloaded `google-services.json`.
 - Used by Firebase SDK for authentication calls.
-- **Restrict it** → Firebase Console → Project Settings → API Keys → Edit → Restrict to `com.itszoney`.
+- **Restrict it** → Firebase Console → Project Settings → API Keys → Edit → Restrict to `com.archnoblegram`.
 
 #### 2. SafetyNet / Play Integrity API Key
 Required for Telegram's server-side device verification.
@@ -132,14 +132,14 @@ Required for Telegram's server-side device verification.
 - Add as GitHub secret: `SAFETYNET_API_KEY`.
 
 #### 3. Firebase App Check (blocks fake clients)
-App Check ensures only genuine Zoneygram APKs can call your Cloud Functions.
+App Check ensures only genuine Arch Noblegram APKs can call your Cloud Functions.
 
 - Firebase Console → **App Check** → Register your Android app.
 - Choose provider: **Play Integrity** (recommended for production).
 - After registering, the `validateLicenseKey` function already has `enforceAppCheck: true`.
 - For debug builds, register a debug token:
   ```
-  Firebase Console → App Check → Apps → Zoneygram → Manage debug tokens → Add token
+  Firebase Console → App Check → Apps → Arch Noblegram → Manage debug tokens → Add token
   ```
   Add the debug token to `local.properties` (never commit this):
   ```properties
@@ -150,7 +150,7 @@ App Check ensures only genuine Zoneygram APKs can call your Cloud Functions.
 #### 4. Google Maps API Key
 Already in `AndroidManifest.xml`. To restrict it:
 - Go to Google Cloud Console → APIs & Services → Credentials → find the Maps key.
-- Add restriction: Android apps → package `com.itszoney` + your signing cert SHA-1.
+- Add restriction: Android apps → package `com.archnoblegram` + your signing cert SHA-1.
 
 ### 3D — Enable Firebase Services
 
@@ -172,7 +172,7 @@ npm install -g firebase-tools
 firebase login
 
 # Select your project
-firebase use --add   # choose Zoneygram project
+firebase use --add   # choose Arch Noblegram project
 
 # Set the developer super-access secret (see Part 5)
 firebase functions:secrets:set ADMIN_UID
@@ -193,8 +193,8 @@ Go to: **Repo → Settings → Secrets and variables → Actions → New reposit
 |-------------|-------|----------|
 | `TELEGRAM_API_ID` | Numeric API ID from my.telegram.org | ✅ |
 | `TELEGRAM_API_HASH` | API hash from my.telegram.org | ✅ |
-| `APP_ID` | `com.itszoney` | ✅ |
-| `APP_NAME` | `Zoneygram` | ✅ |
+| `APP_ID` | `com.archnoblegram` | ✅ |
+| `APP_NAME` | `Arch Noblegram` | ✅ |
 | `APP_DOWNLOAD_URL` | Your website URL | ✅ |
 | `SIGNING_KEYSTORE_BASE64` | Base64-encoded JKS keystore | ✅ for signed builds |
 | `SIGNING_STORE_PASSWORD` | Keystore store password | ✅ for signed builds |
@@ -206,20 +206,20 @@ Go to: **Repo → Settings → Secrets and variables → Actions → New reposit
 
 ```bash
 keytool -genkey -v \
-  -keystore zoneygram-release.jks \
+  -keystore archnoblegram-release.jks \
   -keyalg RSA \
   -keysize 2048 \
   -validity 10000 \
-  -alias zoneygram
+  -alias archnoblegram
 ```
 
 Base64-encode it for GitHub:
 ```bash
 # macOS
-base64 -i zoneygram-release.jks | tr -d '\n' | pbcopy
+base64 -i archnoblegram-release.jks | tr -d '\n' | pbcopy
 
 # Linux
-base64 -w 0 zoneygram-release.jks | xclip -selection clipboard
+base64 -w 0 archnoblegram-release.jks | xclip -selection clipboard
 ```
 
 Paste the result as `SIGNING_KEYSTORE_BASE64`.
@@ -375,8 +375,8 @@ keytool -list -v \
 
 # Release keystore
 keytool -list -v \
-  -keystore zoneygram-release.jks \
-  -alias zoneygram
+  -keystore archnoblegram-release.jks \
+  -alias archnoblegram
 ```
 
 Copy the `SHA1:` line → Firebase Console → Project Settings → Your Android app → **Add fingerprint** → re-download `google-services.json`.
@@ -386,11 +386,11 @@ Copy the `SHA1:` line → Firebase Console → Project Settings → Your Android
 ## Quick-Start Checklist
 
 - [ ] Got `TELEGRAM_API_ID` + `TELEGRAM_API_HASH` from my.telegram.org
-- [ ] Created Firebase project, registered `com.itszoney`, downloaded new `google-services.json`
+- [ ] Created Firebase project, registered `com.archnoblegram`, downloaded new `google-services.json`
 - [ ] Enabled Firestore, Cloud Functions (Blaze plan), App Check, Authentication
 - [ ] Deployed Cloud Functions: `firebase deploy --only functions`
 - [ ] Set `ADMIN_UID` secret in Firebase Secret Manager
-- [ ] Created signing keystore (`zoneygram-release.jks`)
+- [ ] Created signing keystore (`archnoblegram-release.jks`)
 - [ ] Filled `local.properties` with all values
 - [ ] Local build works: `./gradlew assembleRelease`
 - [ ] Added all GitHub Secrets

@@ -1,4 +1,4 @@
-# Zoneygram (Telegram X fork)
+# Arch Noblegram (Telegram X fork)
 
 A custom Android client for Telegram based on [Telegram X](https://github.com/TGX-Android/Telegram-X) and [TDLib](https://github.com/tdlib/td).
 
@@ -6,8 +6,8 @@ A custom Android client for Telegram based on [Telegram X](https://github.com/TG
 
 - **Language**: Java / C++ (Android app)
 - **Build system**: Gradle + Android NDK (CMake)
-- **App ID**: `com.itszoney` (configurable via `local.properties`)
-- **App name**: Zoneygram
+- **App ID**: `com.archnoblegram` (configurable via `local.properties`)
+- **App name**: Arch Noblegram
 - **Min NDK**: 23.2.8568313
 
 This is not a web app — it cannot run in Replit's preview pane. Development and code changes are done here; the APK is built via GitHub Actions CI.
@@ -29,8 +29,8 @@ The workflow:
 |---|---|
 | `TELEGRAM_API_ID` | Telegram API ID from https://my.telegram.org |
 | `TELEGRAM_API_HASH` | Telegram API hash from https://my.telegram.org |
-| `APP_ID` | Android application ID (default: `com.itszoney`) |
-| `APP_NAME` | App display name (default: `Zoneygram`) |
+| `APP_ID` | Android application ID (default: `com.archnoblegram`) |
+| `APP_NAME` | App display name (default: `Arch Noblegram`) |
 | `APP_DOWNLOAD_URL` | Download URL shown in-app (default: `https://telegram.org/dlx`) |
 | `SIGNING_KEYSTORE_BASE64` | Base64-encoded release keystore (optional; unsigned build if absent) |
 | `SIGNING_STORE_PASSWORD` | Keystore password |
