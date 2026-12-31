@@ -132,7 +132,7 @@ popd > /dev/null
 
 pushd "$THIRDPARTY_LIBRARIES/ffmpeg"
 
-# 64-bit, minSdk 21
+# 64-bit, minSdk 30
 ANDROID_NDK_VERSION=$ANDROID_NDK_VERSION_PRIMARY
 ANDROID_NDK_ROOT="$ANDROID_SDK_ROOT/ndk/$ANDROID_NDK_VERSION"
 PREBUILT="$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/$BUILD_PLATFORM"
@@ -143,7 +143,7 @@ validate_dir "$PREBUILT"
 validate_dir "$SYSROOT"
 
 # arm64-v8a
-ANDROID_API=21
+ANDROID_API=30
 LINK=$SYSROOT/usr/lib/aarch64-linux-android/$ANDROID_API
 CROSS_PREFIX=$PREBUILT/bin/aarch64-linux-android
 CC=${CROSS_PREFIX}${ANDROID_API}-clang
@@ -162,7 +162,7 @@ EXTRA_LDFLAGS=""
 build_one
 
 # x86_64
-ANDROID_API=21
+ANDROID_API=30
 LINK=$SYSROOT/usr/lib/x86_64-linux-android/$ANDROID_API
 CROSS_PREFIX=$PREBUILT/bin/x86_64-linux-android
 CC=${CROSS_PREFIX}${ANDROID_API}-clang
@@ -179,7 +179,7 @@ EXTRA_LIBS="-lunwind"
 EXTRA_LDFLAGS=""
 build_one
 
-# 32-bit, minSdk 16
+# 32-bit, minSdk 30
 ANDROID_NDK_VERSION=$ANDROID_NDK_VERSION_LEGACY
 ANDROID_NDK_ROOT="$ANDROID_SDK_ROOT/ndk/$ANDROID_NDK_VERSION"
 PREBUILT="$ANDROID_NDK_ROOT/toolchains/llvm/prebuilt/$BUILD_PLATFORM"
@@ -189,7 +189,7 @@ validate_dir "$PREBUILT"
 validate_dir "$SYSROOT"
 
 # armeabi-v7a
-ANDROID_API=16
+ANDROID_API=30
 LINK=$SYSROOT/usr/lib/arm-linux-androideabi/$ANDROID_API
 CROSS_PREFIX=$PREBUILT/bin/arm-linux-androideabi
 CC=$PREBUILT/bin/armv7a-linux-androideabi${ANDROID_API}-clang
@@ -203,7 +203,8 @@ ADDITIONAL_CONFIGURE_FLAG="--enable-neon --disable-x86asm"
 OPTIMIZE_CFLAGS="-marm -march=$CPU -mfloat-abi=softfp"
 if [[ ${ANDROID_NDK_VERSION%%.*} -ge 23 ]]; then
   LD=$CC
-  LIBS_DIR="${PREBUILT}/lib64/clang/12.0.9/lib/linux"
+  CLANG_VERSION_DIR=$(find "${PREBUILT}/lib/clang" "${PREBUILT}/lib64/clang" -maxdepth 1 -mindepth 1 -type d 2>/dev/null | sort -V | tail -n 1)
+  LIBS_DIR="${CLANG_VERSION_DIR}/lib/linux"
   validate_dir "$LIBS_DIR"
   EXTRA_LDFLAGS="-L${LIBS_DIR} -Wl,--fix-cortex-a8"
   EXTRA_LIBS="-lunwind -lclang_rt.builtins-arm-android"
@@ -215,7 +216,7 @@ fi
 build_one
 
 # x86
-ANDROID_API=16
+ANDROID_API=30
 LINK=$SYSROOT/usr/lib/i686-linux-android/$ANDROID_API
 CROSS_PREFIX=$PREBUILT/bin/i686-linux-android
 CC=${CROSS_PREFIX}${ANDROID_API}-clang
@@ -229,7 +230,8 @@ ADDITIONAL_CONFIGURE_FLAG="--disable-asm --disable-x86asm"
 OPTIMIZE_CFLAGS="-march=$CPU"
 if [[ ${ANDROID_NDK_VERSION%%.*} -ge 23 ]]; then
   LD=$CC
-  LIBS_DIR="${PREBUILT}/lib64/clang/12.0.9/lib/linux"
+  CLANG_VERSION_DIR=$(find "${PREBUILT}/lib/clang" "${PREBUILT}/lib64/clang" -maxdepth 1 -mindepth 1 -type d 2>/dev/null | sort -V | tail -n 1)
+  LIBS_DIR="${CLANG_VERSION_DIR}/lib/linux"
   validate_dir "$LIBS_DIR"
   EXTRA_LDFLAGS="-L${LIBS_DIR}"
   EXTRA_LIBS=-lclang_rt.builtins-i686-android

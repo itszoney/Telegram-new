@@ -37,7 +37,7 @@ configure_abi() {
   case ${ABI} in
     arm64-v8a)
       ANDROID_NDK_VERSION=$ANDROID_NDK_VERSION_PRIMARY
-      ANDROID_API=21
+      ANDROID_API=30
       TARGET="arm64-android-gcc"
       NDK_ABIARCH="aarch64-linux-android"
       CFLAGS="${CFLAGS_} -O3 -march=armv8-a"
@@ -47,7 +47,7 @@ configure_abi() {
     ;;
     x86_64)
       ANDROID_NDK_VERSION=$ANDROID_NDK_VERSION_PRIMARY
-      ANDROID_API=21
+      ANDROID_API=30
       TARGET="x86_64-android-gcc"
       NDK_ABIARCH="x86_64-linux-android"
       CFLAGS="${CFLAGS_} -O3 -march=x86-64 -msse4.2 -mpopcnt -m64 -fPIC"
@@ -57,7 +57,7 @@ configure_abi() {
     ;;
 	  armeabi-v7a)
       ANDROID_NDK_VERSION=$ANDROID_NDK_VERSION_LEGACY
-      ANDROID_API=16
+      ANDROID_API=30
       TARGET="armv7-android-gcc --enable-neon --disable-neon-asm"
       NDK_ABIARCH="armv7a-linux-androideabi"
       CPUFEATURES_DIR="$ANDROID_SDK_ROOT/ndk/$ANDROID_NDK_VERSION/sources/android/cpufeatures"
@@ -68,7 +68,7 @@ configure_abi() {
     ;;
     x86)
       ANDROID_NDK_VERSION=$ANDROID_NDK_VERSION_LEGACY
-      ANDROID_API=16
+      ANDROID_API=30
       TARGET="x86-android-gcc"
       NDK_ABIARCH="i686-linux-android"
       CFLAGS="${CFLAGS_} -O3 -march=i686 -msse3 -mfpmath=sse -m32 -fPIC"
