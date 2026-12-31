@@ -37,3 +37,12 @@ fun VariantDimension.buildConfigString (name: String, value: String?) =
   } else {
     "null"
   })
+
+// Compatibility for vkryl modules built against per-SDK-flavor dependencies.
+// This fork has no SDK product flavors (minSdk is 30 for all variants),
+// so every flavor dependency goes to the regular implementation configuration.
+fun org.gradle.kotlin.dsl.DependencyHandlerScope.flavorImplementation (vararg dependencies: Any) {
+  for (dependency in dependencies) {
+    add("implementation", dependency)
+  }
+}
