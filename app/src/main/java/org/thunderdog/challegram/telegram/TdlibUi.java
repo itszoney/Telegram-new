@@ -101,6 +101,7 @@ import org.thunderdog.challegram.ui.EditNameController;
 import org.thunderdog.challegram.ui.EditProxyController;
 import org.thunderdog.challegram.ui.EditRightsController;
 import org.thunderdog.challegram.ui.EditUsernameController;
+import org.thunderdog.challegram.ui.GroupCallController;
 import org.thunderdog.challegram.ui.InstantViewController;
 import org.thunderdog.challegram.ui.ListItem;
 import org.thunderdog.challegram.ui.MainController;
@@ -135,6 +136,7 @@ import org.thunderdog.challegram.util.CustomTypefaceSpan;
 import org.thunderdog.challegram.util.HapticMenuHelper;
 import org.thunderdog.challegram.util.OptionDelegate;
 import org.thunderdog.challegram.util.StringList;
+import org.thunderdog.challegram.voip.NTGCallsGroupController;
 import org.thunderdog.challegram.voip.VoIPLogs;
 import org.thunderdog.challegram.widget.CheckBoxView;
 import org.thunderdog.challegram.widget.ForceTouchView;
@@ -189,6 +191,7 @@ import tgx.td.data.MessageWithProperties;
 
 public class TdlibUi extends Handler {
   private final Tdlib tdlib;
+  private final Map<Long, GroupCallController> activeGroupCalls = new HashMap<>();
 
   /*package*/ TdlibUi (Tdlib tdlib) {
     super(Looper.getMainLooper());
@@ -7093,8 +7096,44 @@ public class TdlibUi extends Handler {
     // TODO some confirmation screen & join voice chat if agreed
   }
 
-  public void openVoiceChat (ViewController<?> context, int groupCallId, @Nullable UrlOpenParameters openParameters) {
-    // TODO open voice chat layer
+  public void openVoiceChat (ViewController<?> context, long chatId, int groupCallId, @Nullable UrlOpenParameters openParameters) {
+    GroupCallController active = activeGroupCalls.get(chatId);
+    if (active != null && !active.isDestroyed()) {
+      return;
+    }
+    if (!context.context().permissions().canRecordAudio()) {
+      context.context().permissions().requestRecordAudioPermissions(granted -> {
+        if (granted) {
+          post(() -> startGroupCall(context, chatId, groupCallId));
+        } else {
+          post(() -> UI.showToast("Microphone permission is required to join the group call", Toast.LENGTH_LONG));
+        }
+      });
+      return;
+    }
+    startGroupCall(context, chatId, groupCallId);
+  }
+
+  private void startGroupCall (ViewController<?> context, long chatId, int groupCallId) {
+    if (context.isDestroyed() || context.navigationController() == null || context.navigationController().isAnimating()) {
+      return;
+    }
+    GroupCallController active = activeGroupCalls.get(chatId);
+    if (active != null && !active.isDestroyed()) {
+      return;
+    }
+    NTGCallsGroupController controller = new NTGCallsGroupController(tdlib, chatId, groupCallId, null);
+    GroupCallController screen = new GroupCallController(context.context(), tdlib, chatId, groupCallId, controller);
+    controller.setStateListener(screen);
+    activeGroupCalls.put(chatId, screen);
+    context.navigationController().navigateTo(screen);
+  }
+
+  /** Called by the voice-chat screen after it leaves so a new call can be started later. */
+  public void finishGroupCallScreen (long chatId, GroupCallController screen) {
+    if (activeGroupCalls.get(chatId) == screen) {
+      activeGroupCalls.remove(chatId);
+    }
   }
 
   // Suggestions by emoji

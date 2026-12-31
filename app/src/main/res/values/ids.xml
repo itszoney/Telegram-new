@@ -175,6 +175,7 @@
   <item type="id" name="controller_main" />
   <item type="id" name="controller_call_list" />
   <item type="id" name="controller_call" />
+  <item type="id" name="controller_voice_chat" />
   <item type="id" name="controller_people" />
   <item type="id" name="controller_settings" />
   <item type="id" name="controller_archiveSettings" />

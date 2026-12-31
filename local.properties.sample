@@ -11,10 +11,10 @@ sdk.dir=
 keystore.file=
 
 ## Package name
-app.id=com.itszoney
+app.id=com.archnoblegram
 
 ## Project name
-app.name=Zoneygram
+app.name=Arch Noblegram
 
 ## Link to the app's website. If unavailable, link to the market page could be used.
 app.download_url=https://telegram.org/dlx

@@ -991,7 +991,7 @@ public final class TGMessageService extends TGMessageServiceImpl {
       }
     });
     setOnClickListener(() ->
-      tdlib.ui().openVoiceChat(controller(), videoChatStarted.groupCallId, openParameters())
+      tdlib.ui().openVoiceChat(controller(), msg.chatId, videoChatStarted.groupCallId, openParameters())
     );
   }
 
@@ -1007,7 +1007,7 @@ public final class TGMessageService extends TGMessageServiceImpl {
       );
     });
     setOnClickListener(() ->
-      tdlib.ui().openVoiceChat(controller(), videoChatScheduled.groupCallId, openParameters())
+      tdlib.ui().openVoiceChat(controller(), msg.chatId, videoChatScheduled.groupCallId, openParameters())
     );
   }
 
