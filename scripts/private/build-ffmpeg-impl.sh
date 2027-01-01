@@ -59,8 +59,8 @@ function build_one {
   --enable-x86asm \
   --cross-prefix="$CROSS_PREFIX"- \
   --sysroot="$SYSROOT" \
-  --extra-cflags="-fvisibility=hidden -ffunction-sections -fdata-sections -g -fno-omit-frame-pointer -w -Werror -Wl,-Bsymbolic -Os -DCONFIG_LINUX_PERF=0 -DANDROID $OPTIMIZE_CFLAGS -I$LIBVPX_INCLUDE_DIR --static -fPIC" \
-  --extra-ldflags="-L$LIBVPX_LIB_DIR $EXTRA_LDFLAGS -L -lvpx -Wl,-Bsymbolic -nostdlib -lc -lm -ldl -fPIC" \
+  --extra-cflags="-fvisibility=hidden -ffunction-sections -fdata-sections -g -fno-omit-frame-pointer -w -Wno-incompatible-function-pointer-types -Werror -Wl,-Bsymbolic -Os -DCONFIG_LINUX_PERF=0 -DANDROID $OPTIMIZE_CFLAGS -I$LIBVPX_INCLUDE_DIR --static -fPIC" \
+  --extra-ldflags="-L$LIBVPX_LIB_DIR $EXTRA_LDFLAGS -L -lvpx -Wl,-Bsymbolic -lc -lm -ldl -fPIC" \
   --extra-libs="$EXTRA_LIBS" \
   \
   --enable-version3 \
@@ -76,13 +76,11 @@ function build_one {
   --disable-network \
   --disable-zlib \
   --disable-avdevice \
-  --disable-postproc \
   --disable-debug \
   --disable-programs \
   --disable-network \
   --disable-ffplay \
   --disable-ffprobe \
-  --disable-postproc \
   --disable-avdevice \
   \
   --enable-runtime-cpudetect \
