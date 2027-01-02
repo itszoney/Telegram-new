@@ -54,17 +54,23 @@ jobs:
           telegram.api_hash=${TELEGRAM_API_HASH}
           EOF
 
-      - name: Prepare native libraries and build release APK
+      - name: Prepare native libraries
         run: |
           set -euo pipefail
-          bash scripts/setup.sh
-          ./gradlew assembleRelease --no-daemon
+          bash scripts/setup.sh 2>&1 | tee build.log
+
+      - name: Build release APK
+        run: |
+          set -euo pipefail
+          ./gradlew assembleRelease --no-daemon 2>&1 | tee -a build.log
 
       - name: Upload artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: android-artifacts
+          if-no-files-found: warning
           path: |
             app/build/outputs/apk/**/*.apk
             app/build/outputs/bundle/**/*.aab
+            build.log
